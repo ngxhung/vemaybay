@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vé Máy Bay Online</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>✈️ Vé Máy Bay Online<small>Tìm chuyến, đặt vé và thanh toán nhanh chóng</small></h1>
+  <div id="authStatus"></div>
+</header>
+
+<nav class="main-nav">
+  <button class="nav-btn active" onclick="showPage('searchPage')">Tìm chuyến bay</button>
+  <button class="nav-btn" onclick="showPage('accountPage')">Tài khoản</button>
+  <button class="nav-btn" onclick="showPage('myBookingsPage')">Vé đã đặt</button>
+  <button class="nav-btn" id="adminNavBtn" onclick="showPage('adminPage')" style="display:none;">Quản trị</button>
+</nav>
+
+<main>
+
+<!-- ===== AUTH ===== -->
+<section id="authSection" class="card">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('login')">Đăng nhập</button>
+    <button class="tab-btn" onclick="showTab('register')">Đăng ký</button>
+  </div>
+
+  <div id="loginTab" class="tab-content active">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+  </div>
+
+  <div id="registerTab" class="tab-content">
+    <input type="text" id="regFullName" placeholder="Họ tên">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Mật khẩu">
+    <input type="text" id="regPhone" placeholder="Số điện thoại">
+    <button onclick="register()">Đăng ký</button>
+  </div>
+</section>
+
+<!-- ===== TRANG TÌM CHUYẾN ===== -->
+<div id="searchPage" class="page">
+  <section class="card">
+    <h2>Tìm chuyến bay</h2>
+    <div class="search-form">
+      <div><label for="searchFrom">Điểm đi</label><input type="text" id="searchFrom" placeholder="VD: HAN" maxlength="3"></div>
+      <div><label for="searchTo">Điểm đến</label><input type="text" id="searchTo" placeholder="VD: SGN" maxlength="3"></div>
+      <div><label for="searchDate">Ngày bay</label><input type="date" id="searchDate"></div>
+      <div><button onclick="searchFlights()">Tìm kiếm</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Danh sách chuyến bay</h2>
+    <div id="flightList"></div>
+  </section>
+
+  <!-- vé vừa đặt -->
+  <section id="bookingResultSection" class="card hidden">
+    <div id="ticketContainer"></div>
+  </section>
+</div>
+
+<div id="accountPage" class="page hidden">
+  <section class="card">
+    <h2>Thông tin tài khoản</h2>
+    <div id="accountInfo"></div>
+  </section>
+</div>
+
+<div id="myBookingsPage" class="page hidden">
+  <section class="card">
+    <h2>Vé đã đặt</h2>
+    <div id="myBookingsList"></div>
+  </section>
+</div>
+
+<div id="adminPage" class="page hidden">
+  <section class="card">
+    <h2>Duyệt thanh toán</h2>
+    <div id="adminPendingList"></div>
+  </section>
+</div>
+
+</main>
+
+<!-- ===== MODAL ĐẶT VÉ ===== -->
+<div id="bookingModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Đặt vé</h2>
+    <div id="bookingFlightInfo"></div>
+    <div id="passengerForms"></div>
+    <button class="btn-outline" onclick="addPassengerForm()">+ Thêm hành khách</button>
+    <button onclick="submitBooking()" class="btn-primary" style="width:100%;">Xác nhận đặt vé</button>
+  </div>
+</div>
+
+<!-- ===== MODAL THANH TOÁN ===== -->
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" onclick="closePaymentModal()">&times;</span>
+    <h2>Chọn phương thức thanh toán</h2>
+    <div id="paymentMethodSelect" class="pay-options">
+      <button class="btn-cash" onclick="selectPayment('CASH')">💵 Tiền mặt (thanh toán tại quầy)</button>
+      <button onclick="selectPayment('BANK_TRANSFER')">🏦 Chuyển khoản ngân hàng</button>
+    </div>
+    <div id="qrPaymentSection" class="qr-box hidden">
+      <p>Quét mã QR để chuyển khoản:</p>
+      <img id="qrCodeImg" src="" alt="QR Code">
+      <p id="qrAmount" style="font-weight:600;"></p>
+      <button onclick="confirmMarkPaid()">✅ Tôi đã chuyển khoản</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

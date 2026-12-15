@@ -1,0 +1,40 @@
+package com.example.vemaybay.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "passengers")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Passenger {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_id", nullable = false)
+    private Booking booking;
+
+    @Column(nullable = false, columnDefinition = "NVARCHAR(255)")
+    private String fullName;
+
+    @Column(name = "id_number")
+    private String idNumber; // CMND/CCCD hoặc passport
+
+    @Column(name = "date_of_birth")
+    private String dateOfBirth;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "seat_class", nullable = false)
+    private SeatClass seatClass;
+
+    @Column(name = "seat_number")
+    private String seatNumber; // VD: 12A, gán lúc check-in hoặc chọn trước
+}
